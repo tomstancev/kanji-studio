@@ -1,0 +1,197 @@
+{
+ "date": "2026-12-24T06:39:41.796Z",
+ "quick": false,
+ "total": 62614,
+ "failed": 0,
+ "stats": {
+  "sheets": 3076,
+  "examples": 24608,
+  "kanjiLevelHits": 5996,
+  "kanjiLevelTotal": 5997,
+  "widened": 462,
+  "levelFallback": 7,
+  "tripleCovered": 615,
+  "tripleTotal": 900,
+  "twoTrace": 467,
+  "compressedKanji": 384,
+  "wordTitles": 5984,
+  "wordCardExamples": 11930,
+  "wordCardExamplesWithWord": 11095,
+  "words2Examples": 6000,
+  "words2WithWord": 5841,
+  "wordFallback": 36,
+  "words3Examples": 3000,
+  "words3WithWord": 2750,
+  "words4Examples": 912,
+  "words4WithWord": 792,
+  "words_kanaExamples": 1800,
+  "words_kanaWithWord": 1557,
+  "words_odorijiExamples": 240,
+  "words_odorijiWithWord": 168,
+  "suggest": {
+   "sentences": 383,
+   "perfect": 345,
+   "kanjiTotal": 1006,
+   "kanjiRight": 952,
+   "samples": [
+    "三年前 この 国へ 来ました。  →  三年[さんねん]前[ぜん] この 国[くに]へ 来[き]ました。  (Tatoeba: さんねんまえこのくにへきました。)",
+    "部屋に 入ります。  →  部屋[へや]に 入[い]ります。  (Tatoeba: へやにはいります。)",
+    "二 かける 七は 十四です。  →  二[に] かける 七[しち]は 十四[じゅうし]です。  (Tatoeba: にかけるななはじゅうよんです。)",
+    "私は 金持ちでした。  →  私[わたし]は 金持[かねもち]ちでした。  (Tatoeba: わたしはかねもちでした。)",
+    "一、二、三、四、五、六、七、八、九、十。  →  一[いち]、二[に]、三[さん]、四[し]、五[ご]、六[ろく]、七[しち]、八[はち]、九[きゅう]、十[じゅう]。  (Tatoeba: いち、に、さん、よん、ご、ろく、なな、はち、きゅう、じゅう。)",
+    "この 実は たべられます。  →  この 実[じつ]は たべられます。  (Tatoeba: このみはたべられます。)",
+    "今日中には 決めなければ なりません。  →  今日[きょう]中[なか]には 決[き]めなければ なりません。  (Tatoeba: きょうじゅうにはきめなければなりません。)",
+    "毎日 バスで 学校に 通っています。  →  毎日[まいにち] バスで 学校[がっこう]に 通[とお]っています。  (Tatoeba: まいにちばすでがっこうにかよっています。)",
+    "こちらは 山田さんです。  →  こちらは 山[さん]田[でん]さんです。  (Tatoeba: こちらはやまださんです。)",
+    "私は 兄が 八人 います。  →  私[わたし]は 兄[あに]が 八[はち]人[じん] います。  (Tatoeba: わたしはあにがはちにんいます。)",
+    "不味かったら、出してね。  →  不[ふ]味[み]かったら、出[だ]してね。  (Tatoeba: まずかったら、だしてね。)",
+    "この 車は 日本で 作られました。  →  この 車[くるま]は 日本[にほん]で 作[つく]られました。  (Tatoeba: このくるまはにっぽんでつくられました。)",
+    "それは 的外れだ。  →  それは 的[てき]外[はず]れだ。  (Tatoeba: それはまとはずれだ。)",
+    "何の 用で ここに 来たのですか。  →  何[なに]の 用[よう]で ここに 来[き]たのですか。  (Tatoeba: なんのようでここにきたのですか。)",
+    "お金持ちに なりたいです。  →  お金持[かねもち]ちに なりたいです。  (Tatoeba: おかねもちになりたいです。)",
+    "それは 総計何キロですか。  →  それは 総計[そうけい]何[か]キロですか。  (Tatoeba: それはそうけいなんきろですか。)",
+    "日本には、県が いくつ ありますか。  →  日本[にほん]には、県[けん]が いくつ ありますか。  (Tatoeba: にっぽんには、けんがいくつありますか。)",
+    "新設校の 用地が 出来ました。  →  新設[しんせつ]校[こう]の 用地[ようち]が 出来[しゅったい]ました。  (Tatoeba: しんせつこうのようちができました。)",
+    "明日の 百より 今日の 五十。  →  明日[あした]の 百[ひゃく]より 今日[きょう]の 五十[ごじゅう]。  (Tatoeba: あすのひゃくよりきょうのごじゅう。)",
+    "予習を 始めた 方が いいですよ。  →  予習[よしゅう]を 始[はじ]めた 方[かた]が いいですよ。  (Tatoeba: よしゅうをはじめたほうがいいですよ。)",
+    "際どかった。  →  際[さい]どかった。  (Tatoeba: きわどかった。)",
+    "学校では 新聞委員会に 入っています。  →  学校[がっこう]では 新聞[しんぶん]委員会[いいんかい]に 入[い]っています。  (Tatoeba: がっこうではしんぶんいいんかいにはいっています。)",
+    "私は 海軍に 入った。  →  私[わたし]は 海軍[かいぐん]に 入[い]った。  (Tatoeba: わたしはかいぐんにはいった。)",
+    "これは、私の 意に 反して 行われました。  →  これは、私[わたし]の 意[い]に 反[たん]して 行[おこな]われました。  (Tatoeba: これは、わたしのいにはんしておこなわれました。)",
+    "判ってきた。  →  判[はん]ってきた。  (Tatoeba: わかってきた。)"
+   ]
+  },
+  "custom": 8,
+  "roundTrips": 13661
+ },
+ "groups": [
+  {
+   "group": "1,000 most frequent kanji, one per card (readings, examples, furigana, layout)",
+   "checks": 11346,
+   "failed": 0,
+   "details": [],
+   "seconds": 19.571,
+   "index": 0
+  },
+  {
+   "group": "1,000 most frequent kanji as separated pairs (日・月)",
+   "checks": 375,
+   "failed": 0,
+   "details": [],
+   "seconds": 14.099,
+   "index": 1
+  },
+  {
+   "group": "three kanji typed separately (図・書・館)",
+   "checks": 75,
+   "failed": 0,
+   "details": [],
+   "seconds": 3.567,
+   "index": 2
+  },
+  {
+   "group": "one-kanji words (日 ひ, 山 やま)",
+   "checks": 375,
+   "failed": 0,
+   "details": [],
+   "seconds": 9.899,
+   "index": 3
+  },
+  {
+   "group": "two-kanji words (仕事, 学校)",
+   "checks": 18483,
+   "failed": 0,
+   "details": [],
+   "seconds": 31.149,
+   "index": 4
+  },
+  {
+   "group": "three-kanji words (図書館, 誕生日)",
+   "checks": 8968,
+   "failed": 0,
+   "details": [],
+   "seconds": 17.494,
+   "index": 5
+  },
+  {
+   "group": "four-kanji words (一生懸命)",
+   "checks": 2634,
+   "failed": 0,
+   "details": [],
+   "seconds": 6.797,
+   "index": 6
+  },
+  {
+   "group": "words with kana (食べ物, 新しい, お茶)",
+   "checks": 5223,
+   "failed": 0,
+   "details": [],
+   "seconds": 7.031,
+   "index": 7
+  },
+  {
+   "group": "words with 々 (人々, 時々)",
+   "checks": 639,
+   "failed": 0,
+   "details": [],
+   "seconds": 1.06,
+   "index": 8
+  },
+  {
+   "group": "pair input parsing (1-4 characters, words, separators, errors)",
+   "checks": 16,
+   "failed": 0,
+   "details": [],
+   "seconds": 0.001,
+   "index": 9
+  },
+  {
+   "group": "custom sentences: furigana syntax",
+   "checks": 17,
+   "failed": 0,
+   "details": [],
+   "seconds": 0.002,
+   "index": 10
+  },
+  {
+   "group": "custom sentences: editing a copy of every example keeps text and furigana",
+   "checks": 13661,
+   "failed": 0,
+   "details": [],
+   "seconds": 0.595,
+   "index": 11
+  },
+  {
+   "group": "custom sentences: suggested furigana (accuracy against reviewed Tatoeba furigana)",
+   "checks": 767,
+   "failed": 0,
+   "details": [],
+   "seconds": 0.04,
+   "index": 12
+  },
+  {
+   "group": "custom sentences on the worksheet (choice, bold word, fit, fallback)",
+   "checks": 18,
+   "failed": 0,
+   "details": [],
+   "seconds": 0.269,
+   "index": 13
+  },
+  {
+   "group": "checkmarks: tick boxes and printed ticks",
+   "checks": 13,
+   "failed": 0,
+   "details": [],
+   "seconds": 0.417,
+   "index": 14
+  },
+  {
+   "group": "furigana switch",
+   "checks": 4,
+   "failed": 0,
+   "details": [],
+   "seconds": 0.402,
+   "index": 15
+  }
+ ]
+}

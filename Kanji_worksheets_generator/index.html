@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanji Practice Worksheet Generator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f172a'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E5%AD%97%3C/text%3E%3C/svg%3E">
+  <script>
+    // Inside Kanji Studio (its Worksheets tab): use the Studio look and theme from the first paint.
+    if (window.parent !== window) {
+      document.documentElement.dataset.embed = 'studio';
+      try {
+        if (localStorage.getItem('kanji-studio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (e) { /* storage unavailable */ }
+    }
+  </script>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="vendor/fontkit.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">字</span>
+      <div>
+        <h1>Kanji Practice Worksheet Generator</h1>
+        <p>A4 · every writing cell exactly 10 × 10 mm · print at 100% (Actual size)</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" aria-label="Worksheet settings">
+      <form id="form" autocomplete="off" novalidate>
+        <section class="group">
+          <h2>Kanji pairs</h2>
+          <p class="hint">Enter 1–4 characters per pair: two kanji (<span lang="ja">日・月</span>), a word of up to four characters (<span lang="ja">仕事</span>, <span lang="ja">図書館</span>, <span lang="ja">一生懸命</span>) or a kanji with its kana ending (<span lang="ja">好き</span>, <span lang="ja">食べ物</span>). One card is made for each pair. Without the <span lang="ja">・</span>, the kanji are shown as the word they form.</p>
+          <div class="pairs">
+            <div class="pair">
+              <label for="pair1">Pair 1</label>
+              <input id="pair1" name="pair1" lang="ja" value="日・月" maxlength="12" spellcheck="false" aria-describedby="pair1-msg">
+              <span class="msg" id="pair1-msg" aria-live="polite"></span>
+            </div>
+            <div class="pair">
+              <label for="pair2">Pair 2</label>
+              <input id="pair2" name="pair2" lang="ja" value="火・水" maxlength="12" spellcheck="false" aria-describedby="pair2-msg">
+              <span class="msg" id="pair2-msg" aria-live="polite"></span>
+            </div>
+            <div class="pair">
+              <label for="pair3">Pair 3</label>
+              <input id="pair3" name="pair3" lang="ja" value="木・金" maxlength="12" spellcheck="false" aria-describedby="pair3-msg">
+              <span class="msg" id="pair3-msg" aria-live="polite"></span>
+            </div>
+            <div class="pair">
+              <label for="pair4">Pair 4</label>
+              <input id="pair4" name="pair4" lang="ja" value="土・山" maxlength="12" spellcheck="false" aria-describedby="pair4-msg">
+              <span class="msg" id="pair4-msg" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2>Example difficulty</h2>
+          <div class="levels" role="radiogroup" aria-label="Example difficulty">
+            <label class="level">
+              <input type="radio" name="level" value="e" checked>
+              <span class="level-body"><strong>Easy</strong> <em>N5</em><small>Basic vocabulary, simple sentences</small></span>
+            </label>
+            <label class="level">
+              <input type="radio" name="level" value="i">
+              <span class="level-body"><strong>Intermediate</strong> <em>N4–N3</em><small>More varied vocabulary, moderately complex sentences</small></span>
+            </label>
+            <label class="level">
+              <input type="radio" name="level" value="a">
+              <span class="level-body"><strong>Advanced</strong> <em>N2–N1</em><small>Complex vocabulary, natural Japanese sentences</small></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="group">
+          <button type="button" id="download" class="primary" disabled>Download PDF</button>
+          <div id="verify" class="verify" aria-live="polite"></div>
+          <ul id="warnings" class="warnings" aria-live="polite"></ul>
+        </section>
+
+        <section class="group" aria-labelledby="examples-h">
+          <h2 id="examples-h">Example sentences</h2>
+          <div class="options">
+            <fieldset class="check-set">
+              <legend>Show on the worksheet:</legend>
+              <label class="check"><input type="checkbox" id="opt-show-sentence" checked> Example sentences</label>
+              <label class="check"><input type="checkbox" id="opt-show-translation" checked> Translation</label>
+              <label class="check"><input type="checkbox" id="opt-furigana" checked> Furigana</label>
+            </fieldset>
+            <fieldset class="check-set">
+              <legend>Small □ to tick when done:</legend>
+              <label class="check"><input type="checkbox" id="opt-check-sentence" checked> □ before sentences</label>
+              <label class="check"><input type="checkbox" id="opt-check-translation" checked> □ before translations</label>
+            </fieldset>
+          </div>
+          <p class="hint">Examples are chosen automatically for the difficulty. For any example you can pick one of <a href="#my-sentences-h">your own sentences</a> instead, or edit a copy. Ticking “done” under an example prints a check mark in its box.</p>
+          <div id="example-cards" class="example-cards" aria-live="polite"></div>
+        </section>
+
+        <section class="group" aria-labelledby="my-sentences-h">
+          <div class="group-head">
+            <h2 id="my-sentences-h">My sentences <span id="my-count" class="count"></span></h2>
+            <button type="button" id="new-sentence" class="secondary">+ New sentence</button>
+          </div>
+          <div id="editor" class="editor" role="group" aria-labelledby="editor-title" hidden>
+            <h3 id="editor-title">New sentence</h3>
+            <label for="ed-ja">Japanese</label>
+            <textarea id="ed-ja" lang="ja" rows="2" spellcheck="false" aria-describedby="ed-ja-help ed-ja-msg"></textarea>
+            <p id="ed-ja-help" class="hint small">Put furigana in brackets after the kanji: <span lang="ja">図書館[としょかん]で 本[ほん]を 読[よ]みます。</span> Spaces separate phrases, as on the worksheet. <span lang="ja">{ }</span> makes a word bold.</p>
+            <div class="ed-tools">
+              <button type="button" id="ed-suggest" class="secondary small">Suggest furigana</button>
+              <span id="ed-ja-msg" class="msg" aria-live="polite"></span>
+            </div>
+            <div class="ed-preview" id="ed-preview" lang="ja" aria-label="Preview"></div>
+            <label for="ed-en">English translation</label>
+            <input id="ed-en" spellcheck="true" maxlength="140" aria-describedby="ed-en-msg">
+            <span id="ed-en-msg" class="msg" aria-live="polite"></span>
+            <div class="ed-actions">
+              <button type="button" id="ed-save" class="primary small">Save sentence</button>
+              <button type="button" id="ed-cancel" class="secondary small">Cancel</button>
+            </div>
+          </div>
+          <p id="my-empty" class="hint">You have no sentences yet. Saved sentences stay in this browser.</p>
+          <ul id="my-list" class="my-list"></ul>
+        </section>
+
+        <details class="group help">
+          <summary>How to print at the exact size</summary>
+          <ol>
+            <li>Open the downloaded PDF in a PDF reader (Adobe Acrobat Reader, Preview, your browser's PDF viewer…).</li>
+            <li>Print on <b>A4</b> paper with scaling set to <b>100%</b> / <b>Actual size</b> — not “Fit to page”, “Shrink oversized pages” or “Fit to printable area”.</li>
+            <li>Check the result with a ruler: each writing cell is 10 mm wide, and each column of 4 cells is 40 mm tall (measured between the centres of the border lines).</li>
+          </ol>
+          <p>The PDF asks readers to print without scaling (<code>PrintScaling /None</code>), but some print dialogs still need the setting changed by hand.</p>
+        </details>
+      </form>
+    </aside>
+
+    <section class="preview" aria-label="Worksheet preview">
+      <div class="preview-bar">
+        <span id="status" class="status" aria-live="polite">Loading…</span>
+        <div class="zoom" role="group" aria-label="Preview zoom">
+          <button type="button" data-zoom="out" title="Zoom out" aria-label="Zoom out">−</button>
+          <button type="button" data-zoom="fit" title="Fit width">Fit</button>
+          <button type="button" data-zoom="in" title="Zoom in" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <div id="sheet" class="sheet">
+        <canvas id="canvas" aria-label="Rendered worksheet page"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="credits">
+    Data: <a href="https://www.edrdg.org/kanjidic/kanjd2index_legacy.html">KANJIDIC2</a> &amp; <a href="https://www.edrdg.org/jmdict/j_jmdict.html">JMdict</a> (EDRDG, CC BY-SA 4.0) ·
+    stroke order <a href="https://kanjivg.tagaini.net">KanjiVG</a> (CC BY-SA 3.0) ·
+    sentences &amp; furigana <a href="https://tatoeba.org">Tatoeba</a> (CC BY 2.0 FR) ·
+    JLPT levels <a href="http://www.tanos.co.uk/jlpt/">tanos.co.uk</a> (CC BY) ·
+    font Noto Sans JP (OFL) · PDF: pdf-lib, preview: PDF.js
+  </footer>
+  <script>
+    // Browsers block module scripts on file:// pages, so app.js cannot report this itself.
+    if (location.protocol === 'file:') {
+      const status = document.getElementById('status');
+      status.className = 'status error';
+      status.innerHTML = 'The app cannot run when index.html is opened as a file. Run “npm start” in the project folder, then open <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>.';
+    }
+  </script>
+</body>
+</html>

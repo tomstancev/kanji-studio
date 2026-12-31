@@ -1,0 +1,28 @@
+{
+ "counts": {
+  "kanji": 1000,
+  "compounds": 8245,
+  "kanji-examples": 15265,
+  "english-linked": 31921,
+  "ruby-units": 144571,
+  "words": 1990,
+  "word-examples": 16656,
+  "words2-with-sentences": 976,
+  "words3-with-sentences": 466,
+  "words4-with-sentences": 142,
+  "words_kana-with-sentences": 267,
+  "words_odoriji-with-sentences": 29
+ },
+ "issues": {
+  "English does not look like a sentence": {
+   "count": 1,
+   "examples": [
+    [
+     "研究者",
+     74368,
+     "Researchers Identify New Receptor Complex in Brain"
+    ]
+   ]
+  }
+ }
+}

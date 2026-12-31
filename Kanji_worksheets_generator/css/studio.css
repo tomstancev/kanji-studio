@@ -1,0 +1,109 @@
+/* Look of the worksheet generator inside Kanji Studio (html[data-embed]).
+   Opened on its own, the app does not use anything in this file. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+html[data-embed] {
+  --ink: #1c1c1f;
+  --ink-2: #3c3c43;
+  --muted: #696970;
+  --line: #e3e3e8;
+  --line-2: #c9c9d1;
+  --bg: #f5f5f7;
+  --panel: #ffffff;
+  --accent: #d81e3a;
+  --accent-soft: #fdecef;
+  --field: #ffffff;
+  --desk: #ebebef;
+  --ok: #15803d;
+  --ok-bg: #eaf6ee;
+  --ok-line: #bfe3cb;
+  --bad: #c4162f;
+  --bad-bg: #fdecef;
+  --bad-line: #f5c2cb;
+  --warn: #9a5b00;
+  --warn-bg: #fff5e0;
+  --warn-line: #f2dcae;
+  --radius: 16px;
+  color-scheme: light;
+  font-family: "Inter", "Noto Sans JP", system-ui, sans-serif;
+  background: #ffffff;
+}
+
+html[data-embed][data-theme="dark"] {
+  --ink: #ededf0;
+  --ink-2: #cfcfd6;
+  --muted: #a3a3ac;
+  --line: #2c2c31;
+  --line-2: #3d3d44;
+  --bg: #202024;
+  --panel: #18181b;
+  --accent: #ff4d65;
+  --accent-soft: #3a1a20;
+  --field: #202024;
+  --desk: #2a2a2f;
+  --ok: #5ad38a;
+  --ok-bg: #15301f;
+  --ok-line: #245236;
+  --bad: #ff6b7f;
+  --bad-bg: #3a1a20;
+  --bad-line: #5f2a34;
+  --warn: #ffc266;
+  --warn-bg: #362810;
+  --warn-line: #5a4420;
+  color-scheme: dark;
+  background: #111113;
+}
+
+/* The Studio page already shows the title and the credits. */
+html[data-embed] .topbar,
+html[data-embed] .credits { display: none; }
+
+html[data-embed] body { min-height: 0; }
+html[data-embed] .layout { padding: 0; gap: 24px; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); }
+html[data-embed] .panel { padding: 6px 20px 16px; }
+html[data-embed] .preview-bar { padding: 10px 16px; }
+
+html[data-embed] input,
+html[data-embed] select,
+html[data-embed] textarea { color: var(--ink); }
+html[data-embed] .pair input,
+html[data-embed] .ex-row select,
+html[data-embed] .editor textarea,
+html[data-embed] .editor input,
+html[data-embed] .zoom button,
+html[data-embed] button.secondary { background: var(--field); color: var(--ink); border-radius: 8px; }
+html[data-embed] .pair input,
+html[data-embed] .level { border-radius: 10px; }
+html[data-embed] .pair input[aria-invalid="true"] { background: var(--bad-bg); }
+html[data-embed] .zoom button:hover,
+html[data-embed] button.secondary:hover { background: var(--bg); }
+html[data-embed] .level:has(input:checked) { background: var(--accent-soft); }
+html[data-embed] button.primary { background: #d81e3a; border-radius: 10px; }
+html[data-embed][data-theme="dark"] button.primary { background: #ff4d65; }
+html[data-embed] .editor { background: var(--bg); border-radius: 10px; }
+html[data-embed] .verify .ok { border-color: var(--ok-line); }
+html[data-embed] .verify .bad { border-color: var(--bad-line); }
+html[data-embed] .warnings li { border-color: var(--warn-line); }
+html[data-embed] .sheet { background: var(--desk); }
+html[data-embed] :focus-visible { outline-color: #2f6fed; }
+
+/* Side by side: the frame has a fixed height and each pane scrolls. */
+html[data-embed][data-layout="panes"],
+html[data-embed][data-layout="panes"] body { height: 100%; }
+html[data-embed][data-layout="panes"] .layout { height: 100%; align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+html[data-embed][data-layout="panes"] .panel { position: static; max-height: none; min-height: 0; }
+html[data-embed][data-layout="panes"] .preview { min-height: 0; }
+html[data-embed][data-layout="panes"] .sheet { flex: 1; min-height: 0; }
+
+/* One column: the frame grows with its content, so nothing may depend on its height. */
+@media (max-width: 860px) {
+  html[data-embed] .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  html[data-embed] .sheet { min-height: 0; }
+  html[data-embed] body { overflow-y: hidden; }
+}

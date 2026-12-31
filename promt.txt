@@ -1,0 +1,30 @@
+I would like you to improve the functionality of the 4th tab (Description Generator) in Kanji Studio.
+
+Use `ideal_description_ex.txt` as the reference for the writing style, structure, formatting, and level of detail.
+
+The current template is designed for adjectives. I want to expand it to support different Japanese word categories.
+
+**1. Category-specific templates**
+
+Automatically adjust the generated description depending on the selected word category.
+
+- **い-adjectives:** Onyomi, Kunyomi, examples, common usage, conjugation (negative, past, past negative, て-form), kanji explanation, kanji structure, hashtags.
+- **な-adjectives:** Onyomi, Kunyomi, examples, common usage, grammar (な before nouns, です, じゃない, でした, じゃなかった, に-form), kanji explanation, kanji structure, hashtags.
+- **Nouns:** Onyomi, Kunyomi, examples, common usage, grammar (は, が, を, の, です, じゃない, でした), kanji explanation, kanji structure, hashtags.
+- **Verbs:** Onyomi, Kunyomi, examples, common usage, verb group (Group 1, 2, or 3), conjugations (ます, ません, ました, ませんでした, て-form, ない-form, dictionary form), kanji explanation, kanji structure, hashtags.
+- **Adverbs:** Onyomi, Kunyomi, examples, common usage, position in sentences, grammar notes, kanji explanation, kanji structure, hashtags.
+
+**2. Important requirements**
+
+- Keep the same visual style and formatting as `ideal_description_ex.txt`.
+- Include useful information specific to each category.
+- Do not display irrelevant sections. For example, do not show verb conjugations for nouns.
+- Keep Japanese examples natural and grammatically correct.
+- Include English translations.
+- Keep kanji readings in the separate vocabulary explanations, not directly above kanji in example sentences.
+- Use furigana when explaining individual kanji and vocabulary.
+- Automatically identify the correct word category whenever possible, but allow manual category selection.
+- Preserve all existing functionality.
+- Allow me to edit the generated descriptions before copying or saving them.
+
+**Goal:** Create a high-quality Japanese vocabulary description generator that produces educational, detailed, and consistent descriptions for all major Japanese word categories, following the provided reference example.

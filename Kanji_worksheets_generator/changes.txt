@@ -1,0 +1,51 @@
+1. Example Sentences
+
+Automatic generation: Keep the existing functionality.
+
+Custom examples: Allow me to create, edit, save, and delete my own sentences.
+
+2. Furigana
+
+Add a checkbox to enable or disable furigana for example sentences.
+
+Allow me to change this setting at any time.
+
+3. Checkmarks
+
+Add independent checkboxes underneath each example sentence.
+
+Allow me to enable or disable checkmarks for:
+
+Example sentences.
+
+The second line of translations.
+
+Add settings to choose which elements display checkmarks.
+
+Save checkbox states between sessions.
+
+4. Three-Kanji Words
+
+Allow words containing three consecutive kanji characters.
+
+Ensure the application correctly displays and processes these words.
+
+Examples: 図書館, 誕生日, and other three-kanji compounds.
+
+Do not limit word recognition or formatting to one- or two-kanji combinations.
+
+5. Quality Assurance (QA)
+
+Test the 1,000 most common Japanese kanji and common compounds.
+
+Include one-, two-, and three-kanji words.
+
+Verify readings, furigana, translations, and example sentences.
+
+Test all new features and existing functionality.
+
+Identify and fix any bugs.
+
+Provide a final report including tests passed, failed, and bugs fixed.
+
+Important: Preserve the existing application design and functionality.

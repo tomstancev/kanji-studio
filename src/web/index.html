@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kanji Studio</title>
+    <meta name="description" content="Learn kanji, make stroke-order videos and printable worksheets, and write YouTube descriptions." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E6%BC%A2%3C/text%3E%3C/svg%3E" />
+    <script>
+      // Apply a saved theme before the first paint. White is the default.
+      try {
+        if (localStorage.getItem("kanji-studio-theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#learn"><span class="brand-mark" lang="ja" aria-hidden="true">漢</span><span class="brand-name">Kanji Studio</span></a>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" role="tab" id="tab-learn" aria-controls="view-learn" aria-selected="true" data-view="learn">Learn</button>
+        <button class="tab" role="tab" id="tab-video" aria-controls="view-video" aria-selected="false" data-view="video" tabindex="-1">Video</button>
+        <button class="tab" role="tab" id="tab-worksheets" aria-controls="view-worksheets" aria-selected="false" data-view="worksheets" tabindex="-1">Worksheets</button>
+        <button class="tab" role="tab" id="tab-descriptions" aria-controls="view-descriptions" aria-selected="false" data-view="descriptions" tabindex="-1">Descriptions</button>
+      </nav>
+      <div class="theme-switch segmented" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="light" aria-pressed="true"><span class="theme-dot light" aria-hidden="true"></span>White</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false"><span class="theme-dot dark" aria-hidden="true"></span>Dark</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Learn -->
+      <section id="view-learn" role="tabpanel" aria-labelledby="tab-learn">
+        <div class="view-intro">
+          <h1>Look up kanji</h1>
+          <p>Readings, meanings, everyday vocabulary and example sentences for any kanji.</p>
+        </div>
+        <form id="lookup-form" class="search" autocomplete="off">
+          <label for="lookup-input" class="visually-hidden">Kanji to look up</label>
+          <input id="lookup-input" name="q" lang="ja" maxlength="200" placeholder="Enter one or more kanji — e.g. 明 or 日本語" enterkeyhint="search" />
+          <button type="submit" class="btn primary">Look up</button>
+        </form>
+        <div class="examples" id="examples">
+          <span>Try:</span>
+          <button type="button" lang="ja" data-example="明">明</button>
+          <button type="button" lang="ja" data-example="女">女</button>
+          <button type="button" lang="ja" data-example="食">食</button>
+          <button type="button" lang="ja" data-example="雨">雨</button>
+          <button type="button" lang="ja" data-example="学生">学生</button>
+          <button type="button" lang="ja" data-example="駅前">駅前</button>
+        </div>
+        <p id="lookup-status" class="status" role="status" aria-live="polite"></p>
+        <div id="results" class="results"></div>
+      </section>
+
+      <!-- Video studio -->
+      <section id="view-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+        <div class="view-intro">
+          <h1>Stroke-order video</h1>
+          <p>Choose a kanji or word, check the preview, then export a 1080p MP4 with Japanese pronunciation.</p>
+        </div>
+        <div class="studio">
+          <form id="studio-form" class="panel settings" autocomplete="off" novalidate>
+            <div class="field">
+              <label for="word-input">Kanji or word</label>
+              <div class="row">
+                <input id="word-input" class="text-input word-input" lang="ja" maxlength="12" placeholder="e.g. 明, 明るい, 案内する" />
+                <button type="submit" class="btn">Load</button>
+              </div>
+              <div id="word-suggestions" class="suggestions" aria-label="Words from your lookup"></div>
+            </div>
+
+            <div id="word-details" class="option-grid" hidden>
+              <div class="field">
+                <label for="reading-select">Reading</label>
+                <select id="reading-select" class="text-input" lang="ja"></select>
+              </div>
+
+              <fieldset class="field">
+                <legend>Furigana</legend>
+                <div id="furigana-editor" class="furigana-editor"></div>
+                <div id="reading-notice" class="notice" hidden></div>
+              </fieldset>
+
+              <div class="field">
+                <label for="meaning-input">English translation</label>
+                <input id="meaning-input" class="text-input" maxlength="120" />
+              </div>
+
+              <fieldset class="field">
+                <legend>Show in video</legend>
+                <div class="checks">
+                  <label class="check"><input type="checkbox" id="opt-furigana" checked /> Furigana</label>
+                  <label class="check"><input type="checkbox" id="opt-meaning" checked /> English Translation</label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend>Format</legend>
+                <div class="segmented" id="opt-format">
+                  <label><input type="radio" name="format" value="vertical" checked />Vertical 9:16</label>
+                  <label><input type="radio" name="format" value="horizontal" />Horizontal 16:9</label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend>Writing speed</legend>
+                <div class="segmented" id="opt-speed">
+                  <label><input type="radio" name="speed" value="slow" />Slow</label>
+                  <label><input type="radio" name="speed" value="normal" checked />Normal</label>
+                  <label><input type="radio" name="speed" value="fast" />Fast</label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field">
+                <legend>Pronunciation</legend>
+                <div class="segmented" id="opt-voice">
+                  <label><input type="radio" name="voice" value="female" checked />Female voice</label>
+                  <label><input type="radio" name="voice" value="male" />Male voice</label>
+                </div>
+                <label for="speech-input" class="field-hint">Text read aloud (kana guarantees the reading)</label>
+                <div class="row">
+                  <input id="speech-input" class="text-input" lang="ja" maxlength="40" />
+                  <button type="button" id="listen-btn" class="btn small" title="Play the pronunciation">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h3l4.3 3.6A1 1 0 0 0 13 18V6a1 1 0 0 0-1.7-.8L7 9H4a1 1 0 0 0-1 1Zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg>
+                    Listen
+                  </button>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+
+          <div class="panel preview-panel">
+            <div class="stage">
+              <div id="player" class="player vertical">
+                <canvas id="preview-canvas" aria-label="Video preview"></canvas>
+                <div id="player-message" class="player-message">Enter a kanji or word to preview the video.</div>
+              </div>
+            </div>
+            <div class="controls">
+              <button type="button" id="play-btn" class="icon-btn" aria-label="Play preview" disabled>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="play-icon" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+              </button>
+              <input type="range" id="scrubber" class="scrubber" min="0" max="1" step="0.001" value="0" aria-label="Preview position" disabled />
+              <span id="time" class="time">0:00.0 / 0:00.0</span>
+            </div>
+            <div id="audio-note" class="audio-note" aria-live="polite"></div>
+            <div class="export">
+              <div class="export-row">
+                <button type="button" id="export-btn" class="btn primary" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+                  Export MP4
+                </button>
+                <span id="export-info" class="export-info"></span>
+                <a id="download-link" class="btn" hidden>Download again</a>
+              </div>
+              <div id="export-progress" class="progress" hidden><div></div></div>
+              <div id="export-status" class="export-status" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Worksheets: the Kanji_worksheets_generator app, loaded on first visit -->
+      <section id="view-worksheets" role="tabpanel" aria-labelledby="tab-worksheets" hidden>
+        <div class="view-intro">
+          <h1>Kanji worksheets</h1>
+          <p>Printable A4 practice sheets with stroke order. Every writing cell is exactly 10 × 10 mm when printed at 100%.</p>
+        </div>
+        <iframe id="worksheets-frame" class="worksheets-frame" title="Kanji worksheet generator"></iframe>
+      </section>
+
+      <!-- YouTube description generator -->
+      <section id="view-descriptions" role="tabpanel" aria-labelledby="tab-descriptions" hidden>
+        <div class="view-intro">
+          <h1>YouTube descriptions</h1>
+          <p>Enter an adjective, noun, verb or adverb to get a ready-to-paste description. Edit any part, or regenerate it on its own.</p>
+        </div>
+        <form id="desc-form" class="search" autocomplete="off">
+          <label for="desc-input" class="visually-hidden">Word to describe</label>
+          <input id="desc-input" lang="ja" maxlength="20" placeholder="Enter a word — e.g. 暗い, 静か, 図書館, 食べる, 必ず" />
+          <button type="submit" class="btn primary">Generate</button>
+        </form>
+        <div class="examples" id="desc-examples">
+          <span>Try:</span>
+          <button type="button" lang="ja">遅い</button>
+          <button type="button" lang="ja">静か</button>
+          <button type="button" lang="ja">図書館</button>
+          <button type="button" lang="ja">食べる</button>
+          <button type="button" lang="ja">勉強する</button>
+          <button type="button" lang="ja">必ず</button>
+        </div>
+        <p id="desc-status" class="status" role="status" aria-live="polite"></p>
+        <div id="desc-suggestions" class="suggestions" aria-label="Suggested words"></div>
+        <div id="desc-result" class="desc" hidden>
+          <div class="desc-editor">
+            <div class="panel desc-options">
+              <div class="field">
+                <label for="desc-category">Word type</label>
+                <select id="desc-category" class="text-input"></select>
+              </div>
+              <div class="field">
+                <label for="desc-reading">Reading</label>
+                <select id="desc-reading" class="text-input" lang="ja"></select>
+              </div>
+              <div class="field">
+                <label for="desc-count">Example sentences</label>
+                <select id="desc-count" class="text-input">
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+            </div>
+            <div id="desc-notice" class="notice" hidden></div>
+            <div id="desc-sections" class="desc-sections"></div>
+          </div>
+          <div class="panel desc-output">
+            <div class="desc-output-head">
+              <h2 class="section-title">Final description</h2>
+              <span id="desc-count-chars" class="export-info"></span>
+            </div>
+            <pre id="desc-final" class="desc-final" tabindex="0" aria-label="Final description"></pre>
+            <div class="export-row">
+              <button type="button" id="desc-copy" class="btn primary">Copy to clipboard</button>
+              <button type="button" id="desc-save" class="btn">Save as .txt</button>
+              <button type="button" id="desc-regenerate" class="btn">Regenerate all</button>
+              <button type="button" id="desc-undo" class="btn" disabled>Undo</button>
+            </div>
+            <div id="desc-copy-status" class="export-status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Dictionary data: <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" rel="noopener">JMdict</a> &amp;
+      <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" rel="noopener">KANJIDIC2</a> (EDRDG, CC BY-SA 4.0) ·
+      Strokes: <a href="https://kanjivg.tagaini.net/" rel="noopener">KanjiVG</a> (CC BY-SA 3.0) ·
+      Sentences: <a href="https://tatoeba.org/" rel="noopener">Tatoeba</a> (CC BY 2.0 FR) ·
+      Furigana: <a href="https://github.com/Doublevil/JmdictFurigana" rel="noopener">JmdictFurigana</a> ·
+      via <a href="https://jiyomi.app/en/" rel="noopener">Jiyomi</a> ·
+      JLPT levels: <a href="http://www.tanos.co.uk/jlpt/" rel="noopener">tanos.co.uk</a> (CC BY) ·
+      Worksheet PDFs: pdf-lib, PDF.js, Noto Sans JP (OFL)
+    </footer>
+  </body>
+</html>

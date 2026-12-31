@@ -1,0 +1,16 @@
+{
+  "name": "kanji-worksheet-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generates printable A4 kanji practice worksheets with exact 10 x 10 mm writing cells.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js --open",
+    "serve": "node server.js",
+    "generate": "node tools/generate.mjs",
+    "test": "node tools/test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
